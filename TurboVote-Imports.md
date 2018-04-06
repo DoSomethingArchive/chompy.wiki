@@ -100,7 +100,7 @@ if (in_array($rogueStatus, ['confirmed', 'register-form', 'register-OVR'])) {
  
 * There is a 1:1 relationship between a user (unique NSID) and a post.
 * For now, we will attribute every`voter-reg` post to the Grab the Mic campaign to maintain a 1:1 relationship
-* Quasar will be pushed these posts from Rogue but if Data needs to do a deeper analysis, the will use the raw TV CSV to d that work. 
+* Quasar will be pushed these posts from Rogue but if Data needs to do a deeper analysis, they will use the raw TV CSV to do that work. 
 * If a user shares their UTM'ed URL with other people, there could be duplicate referral codes but associated with different registrants GET SCREENSHOT FROM SOHAIB. 
 
 ## Open Questions 

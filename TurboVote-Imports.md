@@ -99,7 +99,13 @@ In this case, we would want to count the form completion (`register-form`). Itâ€
 
 ### How to count these as impact
 
-Based on the above 5 statutes, some should be counted as a RB and some should not.** This determination was made by the executive team and allows us to report internally progress towards the organization's report back goal.
+Based on the above 5 statutes, some should be counted as a RB and some should not.** This determination was made by the executive team and allows us to report internally progress towards the organization's report back goal. Here's what counts as a reportback:
+
+* `register-form`
+* `register-OVR`
+* `confirmed`
+
+Note: `register-form` and `register-OVR` are the only statuses that count as _registrations_.
 
 Rogue will NOT store this information, but will return a derived value in the JSON response when the voter registration post is created or read that holds this information. The logic to determine this is as follows: 
 â€¨

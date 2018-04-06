@@ -3,7 +3,7 @@
 * [Solution](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#solution)
 * [Record cleaning](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#record-cleaning)
 * [Status Translation Rules](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#status-translation-rules)
-* [Status Hierarchy](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#status-hierarhy)
+* [Status Hierarchy](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#status-hierarchy)
 * [Counting](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#counting)
 * [Team Impact](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#team-impact)
 * [Gotchas/Open Questions](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#gotchas)

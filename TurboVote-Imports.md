@@ -1,0 +1,108 @@
+## Context
+ Users can register to vote on a third-party platform called [TurboVote](dosomething.turbovote.com). We send our members to that site to register and in the link to the site we send some specifically formatted information like NSID, campaign ID, source, etc. 
+
+Here’s an example for an email send:
+https://testing-dosomething.turbovote.org/?r=user:{northstarID},campaignID:{campaignID},campaignRunID:{legacyRunID},source:email,source_details:newsletter_{newsletterID}
+
+TurboVote then provides us a CSV of individual records that reflects what happened on their platform. Here's an example of the some of the columns available in that CSV -- columns with personal information have been left out and NS ID has been hidden! The highlighted pink rows will be addressed in the hierarchy section below.
+
+![](https://user-images.githubusercontent.com/2658867/38423383-bbbd23a6-397b-11e8-839f-9a0e8175c1cd.png)
+
+We want to import this CSV into Rogue as signups and posts so that these users can be served experiences based on their registration status, they can be messaged, and we can accurately report this information in Looker (and do deeper data analysis when needed).
+ 
+**Timeline: We will be able to import TV records into rogue by 4/13/18**
+
+## Problem
+ 
+TurboVote records and Rogue posts do not have the same schema! We want to figure out how to store TV records in Rogue so that other DoSomething Apps can get this information via the Rogue API and be able to serve this data to internal teams and serve customized user experiences based on a user’s registration status. 
+
+_So, how should TV records be imported into Rogue?_
+ 
+## Solution
+
+ **Admin Workflow**
+ 
+![image uploaded from ios 8](https://user-images.githubusercontent.com/1700409/38378049-88c7ebea-38ca-11e8-91ec-20855d988770.jpg)
+
+### Status Translation Rules
+ 
+```php
+switch ($TurboVoteStatus) {
+    case 'intiated':
+        $rogueStatus = 'register-form';
+        break;
+    case 'registered':
+        if ($TurboVoteMethod = 'online') {
+            $rogueStatus = 'register-OVR';
+        } else {
+            $rogueStatus = 'confirmed';
+        }
+        break;
+    case ('unknown' || 'pending')
+        $rogueStatus = 'uncertain';
+        break;
+    case ('ineligible' || 'not-required')
+        $rogueStatus = 'ineligible';
+        break;
+```
+ 
+### Status Hierarchy
+
+**When a TV CSV has multiple records _per user_ we use the following hierarchy to determine which status should be reported on the Rogue post**
+ 
+1. `register-form` - User completed the registration form
+2. `register-OVR` - User completed the registration form on their state's Online Voter Registration platform
+3. `confirmed` - User just confirmed that they are registered (self-reported)
+4. `ineligible` - User is ineligible to register for whatever reason
+5. `uncertain` - We can not be certain about this user registration status
+
+
+We’ve established this hierarchy because each time a user interacts with the TurboVote form a new row is created in the CSV. In the above screenshot, the highlighted pink cells are an example of the same user interacting with the form more than once. The hierarchy is the simplest approach to dealing with varying statuses, but we anticipate some edge cases that we may need to deal with as they come up. 
+
+Here’s one example:
+ 
+* User A completes the TurboVote form —> `register-form` status
+* User A, for whatever reason, starts the TurboVote form again and drops off --> `uncertain` status
+
+In this case, we would want to count the form completion (`register-form`). It’s important to note that the hierarchy is for internal reporting and doesn’t prevent the user from interacting with the TurboVote form if they want to do so.
+
+**Based on the above 5 statutes, some should be counted as a RB and some should not.** This determination was made by the executive team and allows us to report internally progress towards the organization's reportback goal.
+
+Rogue will NOT store this information, but will return a derived value in the JSON response when the voter registration post is created or read that holds this information. The logic to determine this is as follows: 
+ 
+```php
+if (in_array($rogueStatus, ['confirmed', 'register-form', 'register-OVR'])) {
+    $reportbackStatus = 'T';
+} else {
+    $reportbackStatus = 'F';
+}
+```
+ 
+## How this Might Impact Other Teams
+**Team Storm**
+* Will need to be able to accept JSON with new derived reportback value
+* Looks will need to be updated
+
+**Team O'Doyle**
+* To know if a user is registered or not, updates will need to be made so that (Blink, Gambit, C.io) to accept new statuses (e.g., `register-form`). This includes any validation on the status field.
+* To know if a user has reported back, updates will need to be made (Blink, Gambit, C.io) to read the derived value returned in the JSON response and use it to act upon.
+
+**Team Rocket**
+* To know if a user is registered or not, updates will need to be made (Phoenix-next) to read the new statuses of a `voter-reg` post (e.g., `register-form`)
+* To know if a user has reported back, updates will need to be made (Phoenix-next) to read from the derived report back value
+
+**Team Bleed**
+* Build out this logic in the importer app
+* Update validation on post status column to accept more statuses
+* Test that voter reg posts are importing correctly and being sent to other systems
+
+## GOTCHAS
+ 
+* There is a 1:1 relationship between a user (unique NSID) and a post.
+* For now, we will attribute every`voter-reg` post to the Grab the Mic campaign to maintain a 1:1 relationship
+* Quasar will be pushed these posts from Rogue but if Data needs to do a deeper analysis, the will use the raw TV CSV to d that work. 
+* If a user shares their UTM'ed URL with other people, there could be duplicate referral codes but associated with different registrants GET SCREENSHOT FROM SOHAIB. 
+
+## Open Questions 
+* Should *final* registration status live on a users NS profile? If so should rogue be involved at all.
+* We'll need to build the logic to create NS IDs for non-members - should we only create these accounts for the statuses we care about (`register-form` and `register-OVR`)?

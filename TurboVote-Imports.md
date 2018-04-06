@@ -1,7 +1,7 @@
 * [Background / Context](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#context)
 * [Problem](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#problem)
 * [Solution](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#solution)
-* [Record cleaning](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#record-cleaning)
+* [Record cleaning](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#record-cleaning-)
 * [Status Translation Rules](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#status-translation-rules)
 * [Status Hierarchy](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#status-hierarchy)
 * [Counting](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#counting)

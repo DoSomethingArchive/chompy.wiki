@@ -24,6 +24,16 @@ _So, how should TV records be imported into Rogue?_
  
 ![image uploaded from ios 8](https://user-images.githubusercontent.com/1700409/38378049-88c7ebea-38ca-11e8-91ec-20855d988770.jpg)
 
+### Record cleaning 💅 
+
+There are some records that might show up in the TV record that we want to ignore. The rules around that data cleaning are outlined below:
+
+* If an `email` includes `thing.org` in the address, ignore it.
+* If a `hostname` includes `testing, ignore it.
+* If an `email` includes `@dosome` in the address, ignore it.
+* If a last name includes `Baloney`, ignore it.
+* If an email includes `turbovote`, ignore it.
+
 ### Status Translation Rules
  
 ```php
@@ -66,7 +76,9 @@ Here’s one example:
 
 In this case, we would want to count the form completion (`register-form`). It’s important to note that the hierarchy is for internal reporting and doesn’t prevent the user from interacting with the TurboVote form if they want to do so.
 
-**Based on the above 5 statutes, some should be counted as a RB and some should not.** This determination was made by the executive team and allows us to report internally progress towards the organization's reportback goal.
+### How to count these as impact
+
+Based on the above 5 statutes, some should be counted as a RB and some should not.** This determination was made by the executive team and allows us to report internally progress towards the organization's report back goal.
 
 Rogue will NOT store this information, but will return a derived value in the JSON response when the voter registration post is created or read that holds this information. The logic to determine this is as follows: 
  

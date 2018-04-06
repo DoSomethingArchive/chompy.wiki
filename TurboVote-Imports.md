@@ -5,7 +5,7 @@
 * [Status Translation Rules](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#status-translation-rules)
 * [Status Hierarchy](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#status-hierarchy)
 * [Counting](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#how-to-count-these-as-impact)
-* [Team Impact](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#team-impact)
+* [Team Impact](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#how-this-might-impact-other-teams)
 * [Gotchas/Open Questions](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#gotchas)
 
 

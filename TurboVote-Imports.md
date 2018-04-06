@@ -36,7 +36,7 @@ There are some records that might show up in the TV record that we want to ignor
 
 ### Status Translation Rules
 
-Ultimately, there are 5 new `post` statuses we want to caption for `voter-reg` posts: 
+Ultimately, there are 5 new `post` statuses we want to capture for `voter-reg` posts: 
 
 * `register-form` - User completed the registration form
 * `register-OVR` - User completed the registration form on their state's Online Voter Registration platform

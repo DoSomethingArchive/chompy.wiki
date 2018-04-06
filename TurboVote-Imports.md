@@ -35,7 +35,17 @@ There are some records that might show up in the TV record that we want to ignor
 * If an email includes `turbovote`, ignore it.
 
 ### Status Translation Rules
- 
+
+Ultimately, there are 5 new `post` statuses we want to caption for `voter-reg` posts: 
+
+* `register-form` - User completed the registration form
+* `register-OVR` - User completed the registration form on their state's Online Voter Registration platform
+* `confirmed` - User just confirmed that they are registered (self-reported)
+* `ineligible` - User is ineligible to register for whatever reason
+* `uncertain` - We can not be certain about this user registration status
+
+This is the logic for how to determine what a `post` status should be.
+
 ```php
 switch ($TurboVoteStatus) {
     case 'intiated':
@@ -60,11 +70,11 @@ switch ($TurboVoteStatus) {
 
 **When a TV CSV has multiple records _per user_ we use the following hierarchy to determine which status should be reported on the Rogue post**
  
-1. `register-form` - User completed the registration form
-2. `register-OVR` - User completed the registration form on their state's Online Voter Registration platform
-3. `confirmed` - User just confirmed that they are registered (self-reported)
-4. `ineligible` - User is ineligible to register for whatever reason
-5. `uncertain` - We can not be certain about this user registration status
+1. `register-form`
+2. `register-OVR`
+3. `confirmed`
+4. `ineligible`
+5. `uncertain`
 
 
 We’ve established this hierarchy because each time a user interacts with the TurboVote form a new row is created in the CSV. In the above screenshot, the highlighted pink cells are an example of the same user interacting with the form more than once. The hierarchy is the simplest approach to dealing with varying statuses, but we anticipate some edge cases that we may need to deal with as they come up. 

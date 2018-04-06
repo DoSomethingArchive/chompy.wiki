@@ -1,12 +1,12 @@
-* Background / Context
-* Problem
-* Solution
-* Record cleaning
-* Status Translation Rules
-* Status Hierarchy
-* Counting
-* Team Impact
-* Gotchas/Open quetions
+* [Background / Context](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#context)
+* [Problem]()
+* [Solution]()
+* [Record cleaning]()
+* [Status Translation Rules]()
+* [Status Hierarchy]()
+* [Counting]()
+* [Team Impact]()
+* [Gotchas/Open Questions]()
 
 
 ## Context

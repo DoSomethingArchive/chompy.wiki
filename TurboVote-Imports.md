@@ -102,6 +102,7 @@ if (in_array($rogueStatus, ['confirmed', 'register-form', 'register-OVR'])) {
 * For now, we will attribute every`voter-reg` post to the Grab the Mic campaign to maintain a 1:1 relationship
 * Quasar will be pushed these posts from Rogue but if Data needs to do a deeper analysis, they will use the raw TV CSV to do that work. 
 * If a user shares their UTM'ed URL with other people, there could be duplicate referral codes but associated with different registrants GET SCREENSHOT FROM SOHAIB. 
+* The post created_at date will be when we imported the CSV; the actual registration created_at will be in the source_details.
 
 ## Open Questions 
 * Should *final* registration status live on a users NS profile? If so should rogue be involved at all.

@@ -1,3 +1,14 @@
+* Background / Context
+* Problem
+* Solution
+* Record cleaning
+* Status Translation Rules
+* Status Hierarchy
+* Counting
+* Team Impact
+* Gotchas/Open quetions
+
+
 ## Context
  Users can register to vote on a third-party platform called [TurboVote](dosomething.turbovote.com). We send our members to that site to register and in the link to the site we send some specifically formatted information like NSID, campaign ID, source, etc. 
 
@@ -77,7 +88,7 @@ switch ($TurboVoteStatus) {
 5. `uncertain`
 
 
-We’ve established this hierarchy because each time a user interacts with the TurboVote form a new row is created in the CSV. In the above screenshot, the highlighted pink cells are an example of the same user interacting with the form more than once. The hierarchy is the simplest approach to dealing with varying statuses, but we anticipate some edge cases that we may need to deal with as they come up. 
+We’ve established this hierarchy because each time a user interacts with the TurboVote form a new row is created in the CSV. [In the above screenshot](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports#context), the highlighted pink cells are an example of the same user interacting with the form more than once. The hierarchy is the simplest approach to dealing with varying statuses, but we anticipate some edge cases that we may need to deal with as they come up. 
 
 Here’s one example:
  

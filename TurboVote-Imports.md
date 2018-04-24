@@ -58,23 +58,25 @@ Ultimately, there are 5 new `post` statuses we want to capture for `voter-reg` p
 This is the logic for how to determine what a `post` status should be.
 
 ```php
-switch ($TurboVoteStatus) {
-    case 'intiated':
-        $rogueStatus = 'register-form';
-        break;
-    case 'registered':
-        if ($TurboVoteMethod = 'online') {
-            $rogueStatus = 'register-OVR';
-        } else {
-            $rogueStatus = 'confirmed';
+        switch($tvStatus)
+        {
+            case 'initiated':
+                $translatedStatus = 'register-form';
+                break;
+            case 'registered':
+                $translatedStatus = $tvMethod === 'online' ? 'register-OVR' : 'confirmed';
+                break;
+            case 'unknown':
+            case 'pending':
+                $translatedStatus = 'uncertain';
+                break;
+            case 'ineligible':
+            case 'not-required':
+                $translatedStatus = 'ineligible';
+                break;
+            default:
+                $translatedStatus = 'pending';
         }
-        break;
-    case ('unknown' || 'pending')
-        $rogueStatus = 'uncertain';
-        break;
-    case ('ineligible' || 'not-required')
-        $rogueStatus = 'ineligible';
-        break;
 ```
  
 ### Status Hierarchy

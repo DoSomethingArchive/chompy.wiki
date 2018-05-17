@@ -21,8 +21,6 @@ TurboVote then provides us a CSV of individual records that reflects what happen
 
 We want to import this CSV into Rogue as signups and posts so that these users can be served experiences based on their registration status, they can be messaged, and we can accurately report this information in Looker (and do deeper data analysis when needed).
  
-**Timeline: We will be able to import TV records into rogue by 4/13/18**
-
 ## Problem
  
 TurboVote records and Rogue posts do not have the same schema! We want to figure out how to store TV records in Rogue so that other DoSomething Apps can get this information via the Rogue API and be able to serve this data to internal teams and serve customized user experiences based on a user’s registration status. 
@@ -119,6 +117,9 @@ if (in_array($rogueStatus, ['confirmed', 'register-form', 'register-OVR'])) {
 }
 ```
  
+## Other Important Information
+* The `submission_created_at` date is when the importer ran. Details about when the registration was created/updated are in the `source_details`.
+
 ## How this Might Impact Other Teams
 **Team Storm**
 * Will need to be able to accept JSON with new derived reportback value

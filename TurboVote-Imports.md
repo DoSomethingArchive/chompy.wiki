@@ -119,6 +119,9 @@ if (in_array($rogueStatus, ['confirmed', 'register-form', 'register-OVR'])) {
  
 ## Other Important Information
 * The `submission_created_at` date is when the importer ran. Details about when the registration was created/updated are in the `source_details`.
+* All of these signups will have a `source` of `importer-client` (this is how messaging is suppressed in C.io)
+* All of these posts have a `type` = `voter-reg`
+* The month that the registration came in is what informs the `action` column (e.g., february-2018-turbovote)
 
 ## How this Might Impact Other Teams
 **Team Storm**

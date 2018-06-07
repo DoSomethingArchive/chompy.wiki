@@ -99,7 +99,7 @@ In this case, we would want to count the form completion (`register-form`). Itâ€
 
 ### How to count these as impact
 
-Based on the above 5 statutes, some should be counted as a RB and some should not.** This determination was made by the executive team and allows us to report internally progress towards the organization's report back goal. Here's what counts as a reportback:
+Based on the above 5 statuses, some should be counted as a RB and some should not.** This determination was made by the executive team and allows us to report internally progress towards the organization's report back goal. Here's what counts as a reportback:
 
 * `register-form`
 * `register-OVR`

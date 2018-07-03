@@ -10,5 +10,7 @@ Chompy is DoSomething.org's importer application.
 4. Import Rules
     1. [How TurboVote Records are imported](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports)
     2. [How RTV Records are imported](https://github.com/DoSomething/chompy/wiki/How-Rock-The-Vote-(RTV)-records-are-imported)
+    3. [How Historic FB Share Records are Imported](https://github.com/DoSomething/chompy/wiki/How-Historic-FB-Share-Records-are-Imported)
+
 
 

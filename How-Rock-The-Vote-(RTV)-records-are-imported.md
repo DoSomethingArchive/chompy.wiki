@@ -81,7 +81,14 @@ If the referral column doesn't have a NS ID, we should do what we do with the TV
 
 If those don't work, then create a NS account for them with the relevant information  (First name, last name, contact information) like we do with TurboVote. For the `sms_status` we should populate it for the time being with what's in the partner SMS opt-in column.
 
-Note: Referral links will come in this format: https://vote.dosomething.org/member-drive?userId=NSID&r=user:NSID,campaign:####,campaignRunID=####,referral=true
+### Special Case: Referral Links
+Online drives is one of the tactics we have for getting people to get their friends registered to vote. For example, someone would sign up for the campaign and they have their own personal registration page (w/ a RTV form on it w/ the same kind of tracking) that they share with their friends/family. The appeal for them is that on their campaign action page, it will show how many people has viewed their personal registration page (v2 feature enhancement might be upping this to show who has registered).
+
+So, the Alpha sends their page to a Beta and they register. The Alpha's referral links look like this: https://vote.dosomething.org/member-drive?userId={userId}&r=user:{userId},campaign:{campaignID},campaignRunID={campaignRunID},source=web,source_details=onlinedrivereferral,referral=true
+
+We've added `referral=true` to the link so that we can know to not attribute the registration to the NS ID that is present in the URL. In this case, this NS ID is the referrer and not the registrant.
+
+If the referral column has `referral=true` in it, then proceed with the logic with dealing w/ non-member registrants above. 
 
 ### How to count these as impact
 

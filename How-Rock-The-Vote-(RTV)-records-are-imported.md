@@ -108,7 +108,46 @@ if (in_array($rogueStatus, ['confirmed', 'register-form', 'register-OVR'])) {
     $reportbackStatus = 'F';
 }
 ```
-
+## What This Looks Like In Rogue
+Post Example:
+```
+{
+    "id" : 467424,
+    "signup_id" : 9157041,
+    "campaign_id" : 8017,
+    "northstar_id" : "5af5xxxxxxxxxxxxxxxx0493",
+    "type" : "voter-reg",
+    "action" : "may-2018-rockthevote",
+    "quantity" : null,
+    "url" : null,
+    "text" : null,
+    "details": {"Tracking Source":"iframe?r=user:5af5xxxxxxxxxxxxxxxx0493,campaignID:7059,campaignRunID:8105,source:web,source_details:VoterBlockGeneralLYVC","Started registration":"2018-05-11 18:21:50 UTC","Finish with State":"No"},
+    "status" : "ineligible",
+    "source" : "rock-the-vote",
+    "source_detail" : NULL,
+    "created_at" : 2018-08-01 15:40:03,
+    "updated_at" : 2018-08-01 15:40:03,
+    "deleted_at" : null
+}
+```
+Signup Example:
+```
+{
+    "id" : 9359595,
+    "campaign_id" : 8017,
+    "campaign_run_id" : 8022,
+    "northstar_id" : "5af5xxxxxxxxxxxxxxxx0493",
+    "why_participated" : null,
+    "quantity" : null,
+    "quantity_pending" : null,
+    "source" : "rock-the-vote",
+    "source_detail" : NULL,
+    "details": {"Tracking Source":"iframe?r=user:5af5xxxxxxxxxxxxxxxx0493,campaignID:7059,campaignRunID:8105,source:web,source_details:VoterBlockGeneralLYVC","Started registration":"2018-05-11 18:21:50 UTC","Finish with State":"No"},
+    "created_at" : 2018-08-01 15:40:03,
+    "updated_at" : 2018-08-01 15:40:03,
+    "deleted_at" : null
+}
+```
 ## Other Important Information
 * The `details` on the post will have the row of information available for data to use.
 * The `submission_created_at` date is when the importer ran. Details about when the registration was created/updated are in the `source_details`.

@@ -39,7 +39,7 @@ The data model above needs to be transformed into a `post` in our campaign activ
     "quantity" : null,
     "url" : null,
     "text" : null,
-    "details": {"platform": "facebook"},
+    "details": {"platform": "facebook", "_id": "5b201dfdeb77630004790a85"},
     "status" : "accepted",
     "source" : "importer-client",
     "source_detail" : { "original-source" : "phoenix-next"},

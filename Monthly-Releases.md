@@ -1,6 +1,9 @@
 # Overview
 In interest of transparency and making our team's work more accessible and digestible to the org, Team Bleed sends out a monthly update to staff (via email) summarizing the work we completed and why it is important to the org. In this email, we only include work done that is relevant to the org at large. Here, we'll post the monthly technical updates specific to the Chompy app. 
 
+## January 2019
+- Updates FB Share Import to get rid of references to `campaign_run_id`
+
 ## October 2018
 - Increases settings: 
   - `upload_max_filesize = 500M`

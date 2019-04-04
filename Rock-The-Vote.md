@@ -20,20 +20,6 @@ RTV records and Rogue posts do not have the same schema! We want to figure out h
 ## Solution
 [Use Chompy, our importer app](http://ds-importer-prod.herokuapp.com/import)!
 
-![screen shot 2018-06-07 at 10 58 28 am](https://user-images.githubusercontent.com/2658867/41108118-bbd14aec-6a41-11e8-904d-346edbd6c949.png)
-
-### Record cleaning 💅 
-
-There are some records that might show up in the RTV record that we want to ignore. The rules around that data cleaning are outlined below:
-
-* If an `email` includes `thing.org` in the address, ignore it.
-* If an `email` includes `@dosome` in the address, ignore it.
-* If a last name includes `Baloney`, ignore it.
-* If an email includes `test`, ignore it.
-* If an email includes `rockthevote.com`, ignore it.
-* If an email includes `+`, ignore it
-* If an email includes Ashley or Luke's personal email address (not posting here for privacy)
-
 ### Status Translation Rules
 
 Ultimately, there are 4 `post` statuses we want to capture for `voter-reg` posts for Rock the Vote (**Note** RTV doesn't have a `confirmed` status like TurboVote did): 

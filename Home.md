@@ -1,11 +1,21 @@
-Welcome to the Chompy wiki!
-
+This wiki contains context about the history of Chompy, and the business rules of the import types it supports (or did support).
 
 * [Why we built Chompy](https://github.com/DoSomething/chompy/wiki/Background)
-* Import Rules
-    1. [How TurboVote Records are imported](https://github.com/DoSomething/chompy/wiki/TurboVote-Imports) -- This has been deprecated
-    2. [How RTV Records are imported](https://github.com/DoSomething/chompy/wiki/How-Rock-The-Vote-(RTV)-records-are-imported) -- This still exists, but is a bit out of date
-    3. [How Historic FB Share Records are Imported](https://github.com/DoSomething/chompy/wiki/How-Historic-FB-Share-Records-are-Imported) -- This has been deprecated
+
+## Current imports
+
+* [Rock The Vote](https://github.com/DoSomething/chompy/wiki/Rock-The-Vote)
+    * Gets or creates Northstar user by email or mobile number, and updates their voter registration status
+    * Gets or creates a corresponding `voter-reg` Rogue post
+
+* Call Power
+    * Gets or creates Northstar user by mobile number
+    * Creates a corresponding `phone-call` Rogue post
+
+## Retired imports
+
+* [TurboVote](https://github.com/DoSomething/chompy/wiki/TurboVote)
+* [Facebook Shares](https://github.com/DoSomething/chompy/wiki/Facebook-Shares)
 
 
 

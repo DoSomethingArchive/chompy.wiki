@@ -13,7 +13,7 @@ This wiki contains context about the history of Chompy, and the business rules o
     * Creates a corresponding `phone-call` Rogue post
 
 * Email subscriptions (CSV)
-    * Gets or creates Northstar user, and adds the `email_subscription_topics` selected by admin from upload form
+    * Gets or creates Northstar user by email, and adds the `email_subscription_topics` selected by admin from upload form
 
 ## Retired imports
 

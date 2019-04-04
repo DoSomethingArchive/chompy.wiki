@@ -5,7 +5,7 @@ This wiki contains context about the history of Chompy, and the business rules o
 ## Current imports
 
 * [Rock The Vote](https://github.com/DoSomething/chompy/wiki/Rock-The-Vote) (CSV)
-    * Gets or creates Northstar user by email or mobile number, and updates their `voter_registration_status`
+    * Gets or creates Northstar user by email or mobile number, and updates their `voter_registration_status`, `sms_status`, `email_subscription_status` (and `email_subscription_topics`, if `email_subscription_status` is true)
     * Gets or creates a corresponding `voter-reg` Rogue post
 
 * Call Power (API)

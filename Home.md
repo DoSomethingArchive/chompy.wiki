@@ -1,4 +1,4 @@
-This wiki contains context about the history of Chompy, and the business rules of the import types it supports (or did support).
+Chompy imports users and activity from CSV files and third-party API requests. Each record to be imported is dispatched as a [job on a queue](https://laravel.com/docs/5.8/queues). Any failed jobs in the queue are retried once a daily (configured via the Heroku Scheduler add-on). Failed jobs are infinitely retried until they are manually removed by an admin (via Chompy UI) or a developer (via Heroku CLI).
 
 * [Why we built Chompy](https://github.com/DoSomething/chompy/wiki/Background)
 

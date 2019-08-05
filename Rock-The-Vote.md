@@ -59,6 +59,20 @@ Here’s one example:
 
 In this case, we would want to count the form completion (`register-form`). It’s important to note that the hierarchy is for internal reporting and doesn’t prevent the user from interacting with the RTV form if they want to do so.
 
+### Dealing with Member Registrants
+If an existing User is found using the NS ID, email, or number, we attempt to update the user's `voter_registration_status` profile field based on the new status from the record.
+
+If there's an existing status on the user, we follow the same hierarchy rules established above. There are a few additional statuses we take into account:
+- `unregistered` which is a status that can be set when creating an account in Northstar which denotes that the user has not registered to vote.
+- `registration_complete` which is the status we assign to the profile when importing from RTV if the record's status is either `register-form` or `register-ovr`.
+
+So the full hierarchy order taken into account when updating the profile is:
+1. `registration_complete`
+2. `confirmed`
+3. `unregistered`
+4. `ineligible`
+5. `uncertain`
+
 ### Dealing with Non-Member Registrants
 If the referral column doesn't have a NS ID, we should do what we do with the TV import.
 
